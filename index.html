@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="animations.css?v=5">
+</head>
+<body>
+
+<!-- ===== -- Top menu:====
+ data-page="..." must match the section id below -->
+<header class="topbar">
+  <button class="brand" data-page="home">P.W.N.L Madurangana</button>
+  <nav class="menu" aria-label="Main menu">
+    <button class="menu-btn" data-page="home">Home</button>
+    <button class="menu-btn" data-page="about">About</button>
+    <button class="menu-btn" data-page="skills">Skills</button>
+    <button class="menu-btn" data-page="projects">Projects</button>
+    <button class="menu-btn" data-page="certificates">Certificates</button>
+    <button class="menu-btn" data-page="contact">Contact</button>
+  </nav>
+</header>
+
+<main>
+
+  <!-- ===== 1. HOME (cover page) ===== -->
+  <section id="home" class="page page-home">
+    <canvas id="home-canvas" aria-hidden="true"></canvas>
+    <div class="orbs" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="wrap home-grid">
+
+      <!-- My photo: images/photo.jpg -->
+      <div class="photo-box">
+        <span class="photo-hint">Your photo</span>
+        <img src="images/photo.jpg" alt="My photo" onerror="this.style.display='none'">
+      </div>
+
+      <div class="home-text">
+        <span class="eyebrow">Portfolio</span>
+        <h1>P.W.N.L Madurangana</h1>
+        <p class="subtitle"><span class="c-ai">AI / ML</span> <span class="x">×</span> <span class="c-game">Game Development</span></p>
+        <p class="lead">I work where machine learning meets game development: characters that adapt, worlds that respond, and tools that learn from the people who play.</p>
+        <div class="btn-row">
+          <button class="btn btn-main" data-page="projects">See my projects</button>
+          <button class="btn btn-line" data-page="contact">Contact me</button>
+        </div>
+      </div>
+
+      
+      <div class="link-visual">
+        <figure class="vcard">
+          <img src="images/robot-hand.jpg" alt="Robot hand touching a glowing interface">
+          <figcaption class="tag-ai">AI &amp; ML</figcaption>
+        </figure>
+        <div class="join">connected</div>
+        <figure class="vcard">
+          <img src="images/game.jpg" alt="Game development illustrations" style="object-position:center 30%">
+          <figcaption class="tag-game">Game Development</figcaption>
+        </figure>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== 2. ABOUT ===== -->
+  <section id="about" class="page page-plain">
+    <div class="wrap about-grid">
+      <div class="about-text">
+        <span class="eyebrow">About</span>
+        <h2>Two fields, one way of building</h2>
+        <p>Game development teaches me to make things feel alive in real time. AI and machine learning teach me to make systems learn from data. I bring them together to build games and tools that respond to the people using them.</p>
+        <p class="muted">Studying ICT at the Faculty of Technological Studies, University of Vavuniya, 
+		alongside a Diploma in AI and Data Science, I focus on turning code into interactive systems. From web fighting games and
+		ML pipelines to microcontroller prototypes, my next goal is deeper research, real-world ML deployments, and sharper engineering craft.</p>
+      </div>
+      <div class="about-img">
+        <img src="images/about.png" alt="AI and ML illustration">
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 3. SKILLS ===== -->
+  <section id="skills" class="page page-plain">
+    <div class="wrap">
+      <span class="eyebrow">Skills</span>
+      <h2>What I work with</h2>
+
+      <div class="two-col">
+        <div class="skill-card ai">
+          <span class="chip chip-ai">AI &amp; ML</span>
+          <h3>Artificial intelligence and machine learning</h3>
+          <!-- Add a new skill: <span>Name</span>  -->
+          <div class="pills">
+            <span>Python</span>
+            <span>Machine learning</span>
+            <span>Deep learning</span>
+            <span>Computer vision</span>
+            <span>Data analysis</span>
+            <span>Model training</span>
+          </div>
+        </div>
+
+        <div class="skill-card game">
+          <span class="chip chip-game">Game Development</span>
+          <h3>Building and designing games</h3>
+          <div class="pills">
+            <span>Unity</span>
+            <span>C#</span>
+            <span>Game design</span>
+            <span>3D character rigging</span>
+            <span>Level design</span>
+            <span>Gameplay programming</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="meet-bar">
+        <strong>Where they meet</strong>
+        <span>Smart non-player characters, levels that adapt to the player, and analytics that show how people actually play.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 4. PROJECTS (AI & ML and Game Development) ===== -->
+  <section id="projects" class="page page-projects">
+
+    <!-- ===== Animated background:  (animations.js) ===== -->
+    <div class="proj-bg" id="proj-bg" aria-hidden="true">
+      <canvas id="proj-canvas"></canvas>
+
+      <div class="robot-scene">
+        <svg viewBox="0 0 380 330" xmlns="http://www.w3.org/2000/svg" font-family="Space Grotesk, Inter, sans-serif">
+          <!-- desk -->
+          <rect x="10" y="286" width="360" height="12" rx="5" fill="#1B2F52"/>
+          <rect x="40" y="298" width="10" height="32" fill="#16294A"/>
+          <rect x="330" y="298" width="10" height="32" fill="#16294A"/>
+
+          <!-- laptop -->
+          <path d="M195 270 H365 L376 286 H184 Z" fill="#1E3A66"/>
+          <rect x="205" y="150" width="150" height="120" rx="9" fill="#0B1830" stroke="#38BDF8" stroke-width="2"/>
+          <g fill="#38BDF8">
+            <rect class="r-line" x="219" y="168" width="100" height="6" rx="3"/>
+            <rect class="r-line" x="219" y="182" width="70" height="6" rx="3" fill="#7DD3FC"/>
+            <rect class="r-line" x="219" y="196" width="90" height="6" rx="3"/>
+            <rect class="r-line" x="219" y="210" width="60" height="6" rx="3" fill="#FF8CB0"/>
+            <rect class="r-line" x="219" y="224" width="80" height="6" rx="3" fill="#7DD3FC"/>
+          </g>
+          <rect class="r-scan" x="212" y="160" width="136" height="3" rx="2" fill="#38BDF8" opacity="0"/>
+          <circle class="r-gear" cx="337" cy="168" r="8" fill="none" stroke="#38BDF8" stroke-width="3" stroke-dasharray="4 3"/>
+          <rect x="219" y="246" width="124" height="6" rx="3" fill="#16294A"/>
+          <rect class="r-bar" x="219" y="246" width="124" height="6" rx="3" fill="#38BDF8"/>
+
+          <!-- robot -->
+          <g class="robot-float">
+            <!-- speech bubble -->
+            <g class="r-bubble">
+              <rect x="-34" y="-6" width="150" height="48" rx="12" fill="#0F1D38" stroke="#38BDF8" stroke-width="1.5"/>
+              <polygon points="62,42 78,42 74,54" fill="#0F1D38" stroke="#38BDF8" stroke-width="1.5" stroke-linejoin="round"/>
+              <text x="-20" y="17" font-size="13" fill="#7DD3FC">Training model...</text>
+              <rect x="-20" y="24" width="122" height="7" rx="3.5" fill="#16294A"/>
+              <rect class="r-bar" x="-20" y="24" width="122" height="7" rx="3.5" fill="#38BDF8"/>
+            </g>
+
+            <!-- antenna + head -->
+            <line x1="110" y1="68" x2="110" y2="50" stroke="#CFE3F7" stroke-width="4" stroke-linecap="round"/>
+            <circle class="r-antenna" cx="110" cy="44" r="7" fill="#38BDF8"/>
+            <rect x="60" y="92" width="9" height="26" rx="4" fill="#38BDF8"/>
+            <rect x="151" y="92" width="9" height="26" rx="4" fill="#38BDF8"/>
+            <rect x="68" y="66" width="84" height="68" rx="20" fill="#CFE3F7"/>
+            <rect x="77" y="80" width="66" height="40" rx="14" fill="#0A1224"/>
+            <ellipse class="r-eye" cx="95" cy="100" rx="7" ry="9" fill="#38BDF8"/>
+            <ellipse class="r-eye" cx="125" cy="100" rx="7" ry="9" fill="#38BDF8"/>
+
+            <!-- arms (typing) -->
+            <line x1="82" y1="164" x2="178" y2="256" stroke="#9FC3E6" stroke-width="12" stroke-linecap="round"/>
+            <circle class="r-hand-l" cx="182" cy="260" r="9" fill="#38BDF8"/>
+
+            <!-- torso -->
+            <rect x="76" y="142" width="68" height="86" rx="18" fill="#CFE3F7"/>
+            <rect x="90" y="158" width="40" height="30" rx="7" fill="#0A1224"/>
+            <circle cx="100" cy="173" r="3.5" fill="#38BDF8"/>
+            <circle cx="110" cy="173" r="3.5" fill="#FF6B9A"/>
+            <circle cx="120" cy="173" r="3.5" fill="#FBBF24"/>
+
+            <line x1="138" y1="164" x2="196" y2="252" stroke="#CFE3F7" stroke-width="12" stroke-linecap="round"/>
+            <circle class="r-hand-r" cx="200" cy="256" r="9" fill="#38BDF8"/>
+
+            <!-- hover jet -->
+            <ellipse cx="110" cy="240" rx="26" ry="6" fill="#38BDF8" opacity=".35"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <span class="eyebrow">Projects</span>
+
+      <!-- Top toggle buttons -->
+      <div class="switch" role="tablist">
+        <button class="switch-btn active" data-tab="ai" role="tab">AI &amp; ML</button>
+        <button class="switch-btn" data-tab="game" role="tab">Game Development</button>
+        <button class="switch-btn" data-tab="uni" role="tab">University</button>
+      </div>
+
+      <!-- AI & ML projects -->
+      <div class="tab-panel active" id="tab-ai">
+        <div class="proj-head">
+          <div>
+            <h2>AI &amp; ML projects</h2>
+            <p>Models, experiments and tools built with machine learning.</p>
+          </div>
+          <img src="images/robot-laptop.jpg" alt="Robot working at a laptop">
+        </div>
+        <div class="cards">
+          <!-- To add a new project: copy an entire <article> block-->
+          <article class="card">
+            <span class="chip chip-ai">AI / ML</span>
+            <h3><a class="title-link" href="https://github.com/Nimesha2004/AI-Price-Predictor-Streamlit"  target="_blank" rel="noopener noreferrer">AI-Driven Price Predictor Web Application</a></h3>
+            <p>An interactive, machine learning-powered web application that forecasts the future values of the US Dollar (USD/LKR) and Gold Prices (in USD). This project leverages historical financial data to train a predictive model and delivers a clean, intuitive user experience.</p>
+            <small>Jupyter NoteBook</small>
+            <div class="links">
+              <a class="link-btn" href="https://github.com/Nimesha2004/AI-Price-Predictor-Streamlit" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <!-- Live link If there is one: copy the Live demo line inside this comment, paste it outside the comment, and put that link in the href
+              <a class="link-btn live" href="LIVE-LINK-EKA-METHANA" target="_blank" rel="noopener noreferrer">Live demo</a>
+              -->
+            </div>
+          </article>
+          <article class="card">
+            <span class="chip chip-ai">AI / ML</span>
+            <h3><a class="title-link" href="https://github.com/Nimesha2004/Laptop-Price-Predictor" target="_blank" rel="noopener noreferrer">Laptop Price Predictor</a></h3>
+            <p>A user-friendly Machine Learning web application that predicts the estimated price of a laptop based on its hardware and brand specifications.</p>
+            <small>Jupyter NoteBook</small>
+            <div class="links">
+              <a class="link-btn" href="https://github.com/Nimesha2004/Laptop-Price-Predictor" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <!-- <a class="link-btn live" href="LIVE-LINK-EKA-METHANA" target="_blank" rel="noopener noreferrer">Live demo</a>
+              -->
+            </div>
+          </article>
+          <article class="card">
+            <span class="chip chip-ai">AI / ML</span>
+            <h3><a class="title-link" href="https://github.com/Nimesha2004/diabetes-risk-predictor" target="_blank" rel="noopener noreferrer">Diabetes Risk Predictor</a></h3>
+            <p>A Machine Learning Classification project built with Python and Scikit-Learn to predict the risk of diabetes based on key health metrics. This project is designed as part of my hands-on learning journey in Data Science and Machine Learning.</p>
+            <small>Python</small>
+            <div class="links">
+              <a class="link-btn" href="https://github.com/Nimesha2004/diabetes-risk-predictor" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <!--<a class="link-btn live" href="LIVE-LINK-EKA-METHANA" target="_blank" rel="noopener noreferrer">Live demo</a>
+              -->
+            </div>
+          </article>
+		  <article class="card">
+            <span class="chip chip-ai">AI / ML</span>
+            <h3><a class="title-link" href="https://github.com/Nimesha2004/Student-exam-Score-prediction" target="_blank" rel="noopener noreferrer">Student-exam-Score-prediction</a></h3>
+            <p>A Machine Learning model built with Python to predict student marks based on study hours and attendance.</p>
+            <small>Python</small>
+            <div class="links">
+              <a class="link-btn" href="https://github.com/Nimesha2004/Student-exam-Score-prediction" target="_blank" rel="noopener noreferrer">GitHub</a>
+              
+            <!--<a class="link-btn live" href="LIVE-LINK-EKA-METHANA" target="_blank" rel="noopener noreferrer">Live demo</a>-->
+             
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- Game Development projects -->
+      <div class="tab-panel" id="tab-game">
+        <div class="proj-head">
+          <div>
+            <h2>Game development projects</h2>
+            <p>Games, prototypes and 3D work.</p>
+          </div>
+          <img src="images/game1.jpg" alt="Game development illustrations">
+        </div>
+        <div class="cards">
+          <article class="card">
+            <span class="chip chip-game">Game</span>
+            <h3><a class="title-link" href="https://github.com/Nimesha2004/shadow-fight-titans-arena" target="_blank" rel="noopener noreferrer">Shadow Fight: Titan's Arena</a></h3>
+            <p>A 2D shadow-style fighting game built entirely with HTML5, CSS, and Vanilla JavaScript. 
+			Step into the arena as a shadow warrior, level up, unlock powerful weapons, armor, and magic, 
+			and defeat legendary bosses across a 3-Act story mode, 
+			survival challenges, 2v2 online team matches with voice chat, or head-to-head PvP battles!</p>
+            <small>HTML5, CSS, and Vanilla JavaScript</small>
+            <div class="links">
+              <a class="link-btn" href="https://github.com/Nimesha2004/shadow-fight-titans-arena" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <!-- If there is one: copy the Live demo line inside this comment, paste it outside the comment, and put that link in the href-->
+              <a class="link-btn live" href=" https://nimesha2004.github.io/shadow-fight-titans-arena/" target="_blank" rel="noopener noreferrer">Live Game play</a>
+              
+            </div>
+          </article>
+		  
+        <!-- ➕ To add a new game project: copy the entire <article> above and paste it here. The new one will be added below automatically.. -->
+        </div>
+      </div>
+
+      <!-- University projects -->
+      <div class="tab-panel" id="tab-uni">
+        <div class="proj-head">
+          <div>
+            <h2>University projects</h2>
+            <p>Projects and coursework from my studies at the University of Vavuniya.</p>
+          </div>
+        </div>
+         <div class="cards">
+          <!-- ➕ New university project: Copy the entire <article> and paste it here. The new one will be added below.
+                 Photo: Save it in the images folder as uni-1.jpg, uni-2.jpg, etc. (put that filename in src="images/uni-1.jpg") -->
+         <!-- <article class="card">
+           <figure class="shot"><span>Project photo</span><img src="images/uni-1.jpg" alt="[Project name]" onerror="this.parentNode.classList.add('missing');this.style.display='none'"></figure>
+            <span class="chip chip-uni">University</span>
+			
+            <h3><a class="title-link" href="https://github.com/Nimesha2004" target="_blank" rel="noopener noreferrer">[Project name]</a></h3>
+            <p>[In two lines: what the project is, your role, and the result.]</p>
+            <small>[Course / year / tools]</small>
+            <div class="links">
+              <a class="link-btn" href="https://github.com/Nimesha2004" target="_blank" rel="noopener noreferrer">GitHub</a>
+               If you have a live link: copy the Live demo line inside this comment, paste it outside the comment, and put that link in the href.
+              <a class="link-btn live" href="LIVE-LINK-HERE" target="_blank" rel="noopener noreferrer">Live demo</a>
+              
+            </div>
+          </article>
+          <article class="card">
+            <figure class="shot"><span>Project photo</span><img src="images/uni-2.jpg" alt="[Project name]" onerror="this.parentNode.classList.add('missing');this.style.display='none'"></figure>
+            <span class="chip chip-uni">University</span>
+            <h3><a class="title-link" href="https://github.com/Nimesha2004" target="_blank" rel="noopener noreferrer">[Project name]</a></h3>
+            <p>[In two lines: what the project is, your role, and the result..]</p>
+            <small>[Course / year / tools]</small>
+            <div class="links">
+              <a class="link-btn" href="https://github.com/Nimesha2004" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <!-- If you have a live link: copy the Live demo line inside this comment, paste it outside the comment, and put that link in the href.
+              <a class="link-btn live" href="LIVE-LINK-HERE" target="_blank" rel="noopener noreferrer">Live demo</a>
+              -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 4b. CERTIFICATES & AWARDS ===== -->
+  <section id="certificates" class="page page-plain">
+    <div class="wrap">
+      <span class="eyebrow">Certificates &amp; Awards</span>
+      <h2>Learning and recognition</h2>
+
+  
+
+      <div class="cert-grid">
+        <!-- Certificates  -->
+        <div class="cert-col" id="cert-list">
+          <h3>Certificates</h3>
+          <article class="cert-item" data-file="certificates/anthropic-1.pdf">
+            <div class="cert-info">
+              <span class="chip chip-anthropic">Anthropic</span>
+              <h4>Anthropic courses</h4>
+              <p>Anthropic · 2026</p>
+            </div>
+          </article>
+          <!--<article class="cert-item" data-file="certificates/anthropic-2.pdf">
+            <div class="cert-info">
+              <span class="chip chip-anthropic">Anthropic</span>
+              <h4>[Anthropic course name]</h4>
+              <p>Anthropic · [Year]</p>
+            </div>
+          </article>-->
+          <article class="cert-item" data-file="certificates/certificate-1.jpg">
+            <div class="cert-info">
+              <span class="chip chip-ai">Certificate</span>
+              <h4>Basics in Machine Learning</h4>
+              <p>UniAthena · 2026</p>
+            </div>
+          </article>
+          <!--<article class="cert-item" data-file="certificates/certificate-2.jpg">
+            <div class="cert-info">
+              <span class="chip chip-ai">Certificate</span>
+              <h4>[Certificate name]</h4>
+              <p>[Issued by] · [Year]</p>
+            </div>
+          </article>-->
+        </div>
+
+        <!-- Awards  -->
+        <div class="cert-col" id="award-list">
+          <h3>Awards</h3>
+          <article class="cert-item" data-file="certificates/award-1.jpg">
+            <div class="cert-info">
+              <span class="chip chip-game">Award</span>
+              <h4>First Position - Viksit Bharat Run</h4>
+              <p>University of Vavuniya · 2026</p>
+            </div>
+          </article>
+          <!--<article class="cert-item" data-file="certificates/award-2.jpg">
+            <div class="cert-info">
+              <span class="chip chip-game">Award</span>
+              <h4>[Award name]</h4>
+              <p>[Given by] · [Year]</p>
+            </div>
+          </article>
+          <article class="cert-item" data-file="certificates/award-3.jpg">
+            <div class="cert-info">
+              <span class="chip chip-game">Award</span>
+              <h4>[Award name]</h4>
+              <p>[Given by] · [Year]</p>
+            </div>
+          </article>-->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 5. CONTACT ===== -->
+  <section id="contact" class="page page-plain">
+    <div class="wrap contact-grid">
+      <div>
+        <span class="eyebrow">Contact</span>
+        <h2>Let's build something together</h2>
+        <p>Open to AI and ML work, game projects, and anything that mixes the two.</p>
+      </div>
+      <ul class="contact-list">
+        
+        <li><span class="ci ci-mail"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><polyline points="3 7 12 13 21 7"/></svg></i>Email</span><b><a href="mailto:nimeshalakshan2005@gmail.com">nimeshalakshan2005@gmail.com</a></b></li>
+        <li><span class="ci ci-phone"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></i>Phone</span><b><a href="tel:+94772117730">0772117730</a></b></li>
+        <li><span class="ci ci-wa"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></i>WhatsApp</span><b><a href="https://wa.me/94702117730" target="_blank" rel="noopener noreferrer">0702117730</a></b></li>
+        <li><span class="ci ci-git"><i><svg viewBox="0 0 24 24" aria-hidden="true"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg></i>GitHub</span><b><a href="https://github.com/Nimesha2004" target="_blank" rel="noopener noreferrer">github.com/Nimesha2004</a></b></li>
+        <li><span class="ci ci-in"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></i>LinkedIn</span><b><a href="https://www.linkedin.com/in/nimesha-lakshan-105234377" target="_blank" rel="noopener noreferrer">linkedin.com/in/nimesha-lakshan-105234377</a></b></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===== ADMIN (log in and add it from the site) ===== -->
+<button class="admin-fab" id="admin-open" type="button">Admin</button>
+
+<div class="admin-bar" id="admin-bar" hidden>
+  <span class="admin-bar-title">Admin mode</span>
+  <button type="button" class="mini-btn" id="add-project-btn">+ Project</button>
+  <button type="button" class="mini-btn" id="add-cert-btn">+ Certificate / Award</button>
+  <button type="button" class="mini-btn" id="logout-btn">Logout</button>
+</div>
+
+<dialog class="admin-dialog" id="admin-dialog">
+  <button type="button" class="dlg-close" id="dlg-close" aria-label="Close">&times;</button>
+
+  <!-- If you haven't set it up yet -->
+  <div id="view-setup" hidden>
+    <h3>Admin login has not been set up</h3>
+    <p class="dlg-note" id="setup-note">Follow the steps in ADMIN-SETUP.txt, and paste the URL and key into config.js..</p>
+  </div>  
+
+  <!-- Login -->
+  <form id="view-login" hidden>
+    <h3>Admin login</h3>
+    <label for="l-email">Email</label>
+    <input id="l-email" type="email" autocomplete="username" required>
+    <label for="l-pass">Password</label>
+    <input id="l-pass" type="password" autocomplete="current-password" required>
+    <button class="btn btn-main" type="submit">Login</button>
+  </form>
+
+  <!-- Project add / edit -->
+  <form id="view-project" hidden>
+    <h3 id="p-heading">Add project</h3>
+    <input id="p-id" type="hidden">
+    <label for="p-category">Part</label>
+    <select id="p-category">
+      <option value="ai">AI &amp; ML</option>
+      <option value="game">Game Development</option>
+      <option value="uni">University</option>
+    </select>
+    <label for="p-title">Project Name</label>
+    <input id="p-title" type="text" maxlength="120" required>
+    <label for="p-desc">Details</label>
+    <textarea id="p-desc" rows="4" maxlength="1200"></textarea>
+    <label for="p-tools">Tools / language</label>
+    <input id="p-tools" type="text" maxlength="250" placeholder="Python, TensorFlow">
+    <label for="p-github">GitHub link</label>
+    <input id="p-github" type="url" placeholder="https://github.com/...">
+    <label for="p-live">Live link (leave it blank)</label>
+    <input id="p-live" type="url" placeholder="https://...">
+    <label for="p-file">Photo / screenshot (optional)</label>
+    <input id="p-file" type="file" accept="image/*">
+    <p class="dlg-note" id="p-filenote" hidden>If there is an existing file that You simply need to change, select a new one.</p>
+    <button class="btn btn-main" type="submit" id="p-submit">Save project</button>
+  </form>
+
+  <!-- Certificate / Award add / edit -->
+  <form id="view-cert" hidden>
+    <h3 id="c-heading">Add certificate / award</h3>
+    <input id="c-id" type="hidden">
+    <label for="c-category">Type</label>
+    <select id="c-category">
+      <option value="certificate">Certificate</option>
+      <option value="anthropic">Anthropic course</option>
+      <option value="award">Award</option>
+    </select>
+    <label for="c-title">Name</label>
+    <input id="c-title" type="text" maxlength="140" required>
+    <label for="c-issuer">Issued by</label>
+    <input id="c-issuer" type="text" maxlength="100">
+    <label for="c-year">year</label>
+    <input id="c-year" type="text" maxlength="20" placeholder="2026">
+    <label for="c-verify">verification Link (optional)</label>
+    <input id="c-verify" type="url" placeholder="https://...">
+    <label for="c-file">PDF or Screenshot</label>
+    <input id="c-file" type="file" accept="image/*,application/pdf,.pdf">
+    <p class="dlg-note" id="c-filenote" hidden>If there is an existing file that You simply need to change, select a new one.</p>
+    <button class="btn btn-main" type="submit" id="c-submit">Save</button>
+  </form>
+
+  <p class="dlg-msg" id="admin-msg" role="status" aria-live="polite"></p>
+</dialog>
+
+<!-- The section that enlarges a photo when clicked -->
+<div class="lightbox" id="lightbox" hidden>
+  <button class="lb-close" type="button">Close</button>
+  <img src="" alt="">
+</div>
+
+<script src="config.js?v=5"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="script.js?v=5"></script>
+<script src="admin.js?v=5"></script>
+<script src="animations.js?v=5"></script>
+</body>
+</html>
